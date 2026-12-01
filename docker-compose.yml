@@ -2,7 +2,7 @@ name: Dolores
 
 services:
   dolores:
-    build: .
+    image: ghcr.io/jmaynor/dolores:latest
     container_name: dolores
     restart: unless-stopped
     environment:
