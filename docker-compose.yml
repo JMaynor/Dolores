@@ -2,7 +2,7 @@ name: Dolores
 
 services:
   dolores:
-    image: ghcr.io/jmaynor/dolores:latest
+    build: .
     container_name: dolores
     restart: unless-stopped
     environment:
@@ -13,16 +13,8 @@ services:
       - LAVALINK_HOST=${LAVALINK_HOST}
       - LAVALINK_PORT=${LAVALINK_PORT}
       - LAVALINK_PASSWORD=${LAVALINK_PASSWORD}
-      # Scheduling
-      - NOTION_API_KEY=${NOTION_API_KEY}
-      - NOTION_VERSION=${NOTION_VERSION}
-      - NOTION_BASE_URL=${NOTION_BASE_URL}
-      - NOTION_DATASOURCE_ID=${NOTION_DATASOURCE_ID}
-      - TWITCH_CLIENT_ID=${TWITCH_CLIENT_ID}
-      - TWITCH_CLIENT_SECRET=${TWITCH_CLIENT_SECRET}
-      - TWITCH_BASE_URL=${TWITCH_BASE_URL}
-      - TWITCH_BROADCASTER_ID=${TWITCH_BROADCASTER_ID}
-      - TWITCH_BROADCASTER_NAME=${TWITCH_BROADCASTER_NAME}
+      # Scheduling, comma-separated Discord user IDs allowed to edit
+      - SCHEDULE_EDITORS=${SCHEDULE_EDITORS}
       # Chat
       # you'd also want to add an env var for the LLM model that you're using.
       - LLM_MODEL=${LLM_MODEL}
@@ -34,6 +26,8 @@ services:
       # Images
       - OPENAI_API_KEY=${OPENAI_API_KEY}
       - IMAGE_MODEL=${IMAGE_MODEL}
+    volumes:
+      - ./data:/home/dolores/data
     depends_on:
       - lavalink
     networks:

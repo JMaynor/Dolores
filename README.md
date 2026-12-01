@@ -19,10 +19,8 @@ Env vars can be provided via a `.env` file in the main directory, if desired. Us
 |  |  |  |
 | Base | DISCORD_API_KEY | The main API key for the bot. |
 | Base | LOG_LEVEL | Level of logging. Dolores uses DEBUG, INFO, and ERROR. |
-| Scheduling | NOTION_API_KEY | API Key for querying data from Notion |
-| Scheduling | NOTION_VERSION | Version of Notion API used for querying. |
-| Scheduling | NOTION_BASE_URL | Base URL of the Notion API, should be |
-| Scheduling | NOTION_DATABASE_ID | ID for database where stream info is kept |
+| Scheduling | SCHEDULE_EDITORS | Comma-separated Discord user IDs allowed to edit the schedule. |
+| Scheduling | SCHEDULE_DB_PATH | Optional, path to the SQLite schedule DB. Defaults to `data/schedule.db`, mounted as a volume in docker-compose. |
 | Chat | LLM_MODEL | Which LLM model to use. Should be formatted as {PROVIDER}:{MODEL}, e.g. openrouter:google/gemini-2.5-pro |
 | Images/Chat | OPENAI_API_KEY | API Key used for generating replies |
 | Images | IMAGE_MODEL | Optional, enables image generation/editing in chat. Must support image output, e.g. openai-responses:gpt-5.2 or google-gla:gemini-2.5-flash-image |
@@ -40,7 +38,7 @@ Dolores' functionality is divided into several cogs modules. `dolores.py` handle
 | --- | ----------- |
 | Rolling | Used to roll dice and for any other randomization-based tasks. |
 | Audio | The audio module uses pomice/lavalink to stream audio. Uses a queue system. Largely a copy of the example bot given in pomice's documentation. |
-| Scheduling | The scheduling module is used for tasks related to Notion. Pulling schedule in from a Notion database. |
+| Scheduling | `/schedule` shows the stream schedule a week at a time (Sun-Sat, US Central). Editors can edit days via buttons/menus. Stored in SQLite. `src/import_notion.py` is a one-off import of the old Notion DB. |
 | Chat | Module for text generation. |
 
 ## Licensing

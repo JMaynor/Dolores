@@ -9,3 +9,6 @@ __pycache__
 .venv
 .git
 .cache
+
+# Schedule DB
+data/
