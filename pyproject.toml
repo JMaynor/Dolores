@@ -9,7 +9,7 @@ dependencies = [
     "hikari-lightbulb>=3.2.7",
     "httpx2>=2.16.2",
     "lavalink>=5.11.1",
-    "pydantic-ai>=2.77.0",
+    "pydantic-ai>=2.85.0",
     "python-dotenv>=1.2.4",
     "tzdata>=2026.6",
 ]
