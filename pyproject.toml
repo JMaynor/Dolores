@@ -7,7 +7,7 @@ requires-python = ">=3.13"
 dependencies = [
     "hikari>=2.6.0",
     "hikari-lightbulb>=3.2.7",
-    "httpx2>=2.16.2",
+    "httpx2>=2.18.4",
     "lavalink>=5.11.1",
     "pydantic-ai>=2.77.0",
     "python-dotenv>=1.2.4",
